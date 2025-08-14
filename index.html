@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Participation Form</title>
+    <style>
+        body {
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        form {
+            background-color: white;
+            border: 2px solid #333;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .description {
+            text-align: center;
+            font-size: 1.1em;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        fieldset {
+            border: 2px solid #555;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #222;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            color: #111;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #888;
+            border-radius: 4px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: 48%;
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        input[type="submit"]:hover,
+        input[type="reset"]:hover {
+            background-color: #555;
+        }
+
+        input[type="range"] {
+            width: 90%;
+        }
+
+        output {
+            font-weight: bold;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <form action="/serverlogic" method="post">
+        <h1>Technology Usage Survey</h1>
+
+        <p class="description">
+            This survey collects information about your daily technology usage, device preferences, and digital habits.
+            Your responses will help us understand how people interact with modern tech tools.
+        </p>
+
+        <fieldset>
+            <legend>Participant Information</legend>
+
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname" required placeholder="Enter your full name" autofocus>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required placeholder="example@mail.com">
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit number">
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required min="13" max="100">
+
+            <label for="website">Your LinkedIn or Personal Website:</label>
+            <input type="url" id="website" name="website" placeholder="https://">
+
+            <label for="screenshot">Upload a Screenshot of Your Home Screen:</label>
+            <input type="file" id="screenshot" name="screenshot" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Technology Usage Details</legend>
+
+            <p>What device do you use most frequently?</p>
+            <label><input type="radio" name="device" value="Smartphone" required> Smartphone</label>
+            <label><input type="radio" name="device" value="Laptop"> Laptop</label>
+            <label><input type="radio" name="device" value="Tablet"> Tablet</label>
+            <label><input type="radio" name="device" value="Desktop"> Desktop</label>
+
+            <p>Which of the following apps or tools do you use daily?</p>
+            <label><input type="checkbox" name="tools" value="WhatsApp"> WhatsApp</label>
+            <label><input type="checkbox" name="tools" value="Zoom"> Zoom</label>
+            <label><input type="checkbox" name="tools" value="Google Docs"> Google Docs</label>
+            <label><input type="checkbox" name="tools" value="Notion"> Notion</label>
+
+            <label for="tech_hours">Average hours spent on tech devices per day:</label>
+            <input type="number" id="tech_hours" name="tech_hours" min="0" max="24" required>
+
+            <label for="tech_interest">Which tech topic are you most interested in?</label>
+            <select id="tech_interest" name="tech_interest" required>
+                <option value="">--Select an Option--</option>
+                <option value="AI">Artificial Intelligence</option>
+                <option value="blockchain">Blockchain</option>
+                <option value="iot">Internet of Things (IoT)</option>
+                <option value="cybersecurity">Cybersecurity</option>
+                <option value="cloud">Cloud Computing</option>
+            </select>
+
+            <label for="techSavvy">How tech-savvy do you consider yourself? (0 to 100)</label>
+            <input type="range" id="techSavvy" name="techSavvy" min="0" max="100" value="70" oninput="output.value = techSavvy.value">
+            <output id="output">70</output>
+
+            <label for="feedback">Any suggestions for improving tech tools you use?</label>
+            <textarea id="feedback" name="feedback" placeholder="Write your suggestions here..." rows="4" required></textarea>
+        </fieldset>
+
+        <input type="submit" value="Submit Survey">
+        <input type="reset" value="Reset Form">
+    </form>
+</body>
+</html>
